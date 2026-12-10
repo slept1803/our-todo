@@ -1,0 +1,647 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", "Meiryo", sans-serif;
+  margin: 0;
+  padding: 30px 20px;
+  background: #fff8e7;
+  color: #59404b;
+}
+
+.app {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #ffffff;
+  border: 3px solid #ff9fc5;
+  border-radius: 26px;
+  box-shadow: 0 7px 20px rgba(240, 65, 140, 0.15);
+}
+
+/* ヘッダー */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed #ff83b2;
+}
+
+.app-icon {
+  width: 48px;
+  height: 48px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  color: #ed3285;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #b56c88;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #e94389;
+}
+
+/* 入力欄 */
+
+.todo-form {
+  margin: 25px 0;
+}
+
+.todo-form label,
+.reminder-panel label,
+.diary-panel label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #a84c73;
+}
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #ffacd0;
+  border-radius: 12px;
+  background: #fff7fb;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-row input:focus,
+.diary-panel textarea:focus,
+.reminder-panel input:focus {
+  border-color: #ed3285;
+}
+
+/* ボタンとラベル */
+
+.button-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.button-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #a83f70;
+  text-align: center;
+}
+
+/* 服についているボタン */
+
+.sew-button {
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  padding: 0;
+  border: 3px dashed #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: linear-gradient(
+    145deg,
+    #ffb4d3 0%,
+    #ff65a4 55%,
+    #ed287f 100%
+  );
+
+  box-shadow:
+    0 5px 0 #c92870,
+    0 7px 10px rgba(190, 40, 100, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.7);
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+/* 4つの穴を上下左右均等に配置 */
+
+.sew-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #a51c58 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+
+  pointer-events: none;
+}
+
+.sew-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 0 #c92870,
+    0 10px 12px rgba(190, 40, 100, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.7);
+}
+
+.sew-button:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #c92870,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.5);
+}
+
+.sew-button:focus-visible,
+.delete-button:focus-visible,
+.diary-delete-button:focus-visible {
+  outline: 3px solid #a36be0;
+  outline-offset: 4px;
+}
+
+/* 黄色のボタン */
+
+.reminder-toggle,
+.notification-button {
+  background: linear-gradient(
+    145deg,
+    #fff6a6 0%,
+    #ffdf43 55%,
+    #ffc20c 100%
+  );
+
+  box-shadow:
+    0 5px 0 #d49b00,
+    0 7px 10px rgba(200, 150, 0, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.reminder-toggle::after,
+.notification-button::after {
+  background:
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+}
+
+.reminder-toggle:hover,
+.notification-button:hover {
+  box-shadow:
+    0 8px 0 #d49b00,
+    0 10px 12px rgba(200, 150, 0, 0.15),
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.reminder-toggle:active,
+.notification-button:active {
+  box-shadow:
+    0 2px 0 #d49b00,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.5);
+}
+
+.reminder-action {
+  align-items: flex-start;
+  width: fit-content;
+}
+
+.reminder-action .button-label {
+  width: 56px;
+  line-height: 1.4;
+}
+
+.reminder-area {
+  margin-top: 20px;
+}
+
+/* リマインダーパネル */
+
+.reminder-panel {
+  margin-top: 15px;
+  padding: 18px;
+  border: 2px dashed #f6c83e;
+  border-radius: 16px;
+  background: #fffbea;
+}
+
+.reminder-panel[hidden] {
+  display: none;
+}
+
+.reminder-panel label {
+  color: #987019;
+}
+
+.reminder-panel input {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  border: 2px solid #f6d45e;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #59454a;
+  font-size: 14px;
+  outline: none;
+}
+
+.reminder-note {
+  font-size: 12px;
+  color: #a48b45;
+}
+
+.notification-status {
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #927e67;
+}
+
+/* 見出し */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed #ff83b2;
+}
+
+.heading-decoration {
+  color: #ffc928;
+  font-size: 22px;
+}
+
+/* 一言日記 */
+
+.diary-section {
+  margin-top: 30px;
+  padding: 18px;
+  border: 2px solid #ffacd0;
+  border-radius: 18px;
+  background: #fff7fb;
+}
+
+.diary-section .section-heading {
+  margin-top: 0;
+}
+
+.diary-description {
+  font-size: 13px;
+  color: #a86c84;
+  line-height: 1.7;
+}
+
+.diary-toggle-action {
+  margin: 15px auto;
+}
+
+.diary-toggle {
+  background: linear-gradient(
+    145deg,
+    #fff6a6,
+    #ffdf43 55%,
+    #ffc20c
+  );
+
+  box-shadow:
+    0 5px 0 #d49b00,
+    inset 2px 3px 6px rgba(255, 255, 255, 0.8);
+}
+
+.diary-toggle::after,
+.diary-save::after {
+  background:
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 25% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 25% 75% / 50% 50% no-repeat,
+
+    radial-gradient(
+      circle,
+      #9c7000 0 3px,
+      #ffffff 3.2px 3.8px,
+      transparent 4px
+    ) 75% 75% / 50% 50% no-repeat;
+}
+
+.diary-toggle-action .button-label {
+  color: #987019;
+}
+
+.diary-panel {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #fff0a8;
+}
+
+.diary-panel[hidden] {
+  display: none;
+}
+
+.diary-panel label {
+  color: #987019;
+}
+
+.diary-panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #f6d45e;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #59454a;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+.diary-save-area {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.diary-save {
+  background: linear-gradient(
+    145deg,
+    #ffb4d3,
+    #ff65a4 55%,
+    #ed287f
+  );
+}
+
+.diary-history {
+  margin-top: 25px;
+}
+
+.diary-history h3 {
+  font-size: 15px;
+  color: #d94c8b;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #ff9fc5;
+}
+
+.diary-list {
+  padding: 0;
+  list-style: none;
+}
+
+.diary-item {
+  margin: 12px 0;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #ffb6d0;
+  background: #ffffff;
+}
+
+.diary-date {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11px;
+  color: #d77b9c;
+}
+
+.diary-text {
+  display: block;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #59404b;
+}
+
+.diary-delete-button {
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 20px;
+  background: #ffdae7;
+  color: #a83f70;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.diary-delete-button:hover {
+  background: #ffb6d0;
+}
+
+/* ToDo一覧 */
+
+.todo-list {
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 14px;
+  border: 2px solid #ffb9d3;
+  border-radius: 14px;
+  background: #fff5fa;
+}
+
+.todo-item:nth-child(even) {
+  background: #fffbea;
+  border-color: #f5db70;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: #f02e85;
+  cursor: pointer;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #b9a6a9;
+}
+
+.reminder-time {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #b58a00;
+}
+
+.completed .reminder-time {
+  color: #b9a6a9;
+}
+
+/* 削除ボタン */
+
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #a83f70;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.delete-button::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px dashed #ffffff;
+  background: linear-gradient(
+    145deg,
+    #ffb0d1,
+    #f52282
+  );
+  box-shadow:
+    0 3px 0 #c92d70,
+    inset 2px 3px 5px rgba(255, 255, 255, 0.6);
+}
+
+.delete-button:hover {
+  color: #ed247c;
+  transform: translateY(-2px);
+}
+
+/* 共通 */
+
+.empty-message {
+  padding: 20px 10px;
+  text-align: center;
+  color: #b56c88;
+  font-size: 14px;
+}
+
+/* フッター */
+
+footer {
+  margin-top: 35px;
+  padding-top: 15px;
+  border-top: 1px dashed #ff91b8;
+  font-size: 12px;
+  text-align: center;
+  color: #b56c88;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  .app {
+    padding: 20px 15px;
+  }
+
+  .form-row {
+    gap: 8px;
+  }
+
+  .todo-item {
+    gap: 8px;
+  }
+}
+
+
