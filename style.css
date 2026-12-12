@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
 }
@@ -208,14 +207,14 @@ h2 {
 .notification-button {
   background: linear-gradient(
     145deg,
-    #fff6a6 0%,
-    #ffdf43 55%,
-    #ffc20c 100%
+    #fff9df 0%,
+    #f7e8ad 55%,
+    #eed58b 100%
   );
 
   box-shadow:
-    0 5px 0 #d49b00,
-    0 7px 10px rgba(200, 150, 0, 0.15),
+    0 5px 0 #cbb477,
+    0 7px 10px rgba(190, 165, 105, 0.13),
     inset 2px 3px 6px rgba(255, 255, 255, 0.8);
 }
 
@@ -224,28 +223,28 @@ h2 {
   background:
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 25% 25% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 75% 25% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 25% 75% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 75% 75% / 50% 50% no-repeat;
@@ -254,15 +253,15 @@ h2 {
 .reminder-toggle:hover,
 .notification-button:hover {
   box-shadow:
-    0 8px 0 #d49b00,
-    0 10px 12px rgba(200, 150, 0, 0.15),
+    0 8px 0 #cbb477,
+    0 10px 12px rgba(190, 165, 105, 0.13),
     inset 2px 3px 6px rgba(255, 255, 255, 0.8);
 }
 
 .reminder-toggle:active,
 .notification-button:active {
   box-shadow:
-    0 2px 0 #d49b00,
+    0 2px 0 #cbb477,
     inset 2px 3px 6px rgba(255, 255, 255, 0.5);
 }
 
@@ -285,9 +284,9 @@ h2 {
 .reminder-panel {
   margin-top: 15px;
   padding: 18px;
-  border: 2px dashed #f6c83e;
+  border: 2px dashed #eadba8;
   border-radius: 16px;
-  background: #fffbea;
+  background: #fffdf4;
 }
 
 .reminder-panel[hidden] {
@@ -295,14 +294,14 @@ h2 {
 }
 
 .reminder-panel label {
-  color: #987019;
+  color: #95845a;
 }
 
 .reminder-panel input {
   width: 100%;
   max-width: 100%;
   padding: 10px;
-  border: 2px solid #f6d45e;
+  border: 2px solid #eadba8;
   border-radius: 10px;
   background: #ffffff;
   color: #59454a;
@@ -333,7 +332,7 @@ h2 {
 }
 
 .heading-decoration {
-  color: #ffc928;
+  color: #e8d69a;
   font-size: 22px;
 }
 
@@ -364,13 +363,13 @@ h2 {
 .diary-toggle {
   background: linear-gradient(
     145deg,
-    #fff6a6,
-    #ffdf43 55%,
-    #ffc20c
+    #fff9df,
+    #f7e8ad 55%,
+    #eed58b
   );
 
   box-shadow:
-    0 5px 0 #d49b00,
+    0 5px 0 #cbb477,
     inset 2px 3px 6px rgba(255, 255, 255, 0.8);
 }
 
@@ -379,42 +378,42 @@ h2 {
   background:
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 25% 25% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 75% 25% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 25% 75% / 50% 50% no-repeat,
 
     radial-gradient(
       circle,
-      #9c7000 0 3px,
+      #9b8650 0 3px,
       #ffffff 3.2px 3.8px,
       transparent 4px
     ) 75% 75% / 50% 50% no-repeat;
 }
 
 .diary-toggle-action .button-label {
-  color: #987019;
+  color: #95845a;
 }
 
 .diary-panel {
   margin-top: 15px;
   padding: 15px;
   border-radius: 14px;
-  background: #fff0a8;
+  background: #fff8dc;
 }
 
 .diary-panel[hidden] {
@@ -422,13 +421,13 @@ h2 {
 }
 
 .diary-panel label {
-  color: #987019;
+  color: #95845a;
 }
 
 .diary-panel textarea {
   width: 100%;
   padding: 12px;
-  border: 2px solid #f6d45e;
+  border: 2px solid #eadba8;
   border-radius: 12px;
   background: #ffffff;
   color: #59454a;
@@ -528,8 +527,8 @@ h2 {
 }
 
 .todo-item:nth-child(even) {
-  background: #fffbea;
-  border-color: #f5db70;
+  background: #fffdf4;
+  border-color: #eadfb9;
 }
 
 .todo-item input[type="checkbox"] {
@@ -559,7 +558,7 @@ h2 {
   display: block;
   margin-top: 5px;
   font-size: 12px;
-  color: #b58a00;
+  color: #a99767;
 }
 
 .completed .reminder-time {
@@ -643,5 +642,212 @@ footer {
     gap: 8px;
   }
 }
+
+/* ------------------------------
+   Button text above the four holes
+------------------------------ */
+
+.sew-button {
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  overflow: hidden;
+}
+
+.sew-button::after {
+  z-index: 1;
+}
+
+.button-text {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 7px;
+  color: #71324d;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+.add-button .button-text,
+.diary-save .button-text {
+  font-size: 13px;
+}
+
+.reminder-toggle .button-text,
+.notification-button .button-text,
+.diary-toggle .button-text {
+  font-size: 10px;
+}
+
+/* Header date */
+
+.header-title {
+  min-width: 0;
+}
+
+.today-date {
+  margin: 4px 0 0;
+  color: #b56c88;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Calendar */
+
+.calendar-section {
+  width: min(100%, 430px);
+  margin: 18px auto 22px;
+  padding: 12px;
+  border: 2px solid #ffacd0;
+  border-radius: 18px;
+  background: #fff7fb;
+}
+
+.calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.calendar-top h2 {
+  margin: 0;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.calendar-month {
+  min-width: 105px;
+  color: #a84c73;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-nav,
+.calendar-today {
+  border: 1px solid #ff9fc5;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #d94c8b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calendar-nav {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+}
+
+.calendar-weekdays {
+  margin-bottom: 5px;
+  color: #b56c88;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.calendar-days button,
+.calendar-days span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #59404b;
+  font: inherit;
+  font-size: 11px;
+}
+
+.calendar-days button {
+  cursor: pointer;
+}
+
+.calendar-days button:hover {
+  background: #ffe2ee;
+}
+
+.calendar-days .today {
+  background: #ed3285;
+  color: #ffffff;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(237, 50, 133, 0.25);
+}
+
+.calendar-days .selected-day:not(.today) {
+  outline: 2px solid #ed3285;
+  outline-offset: -2px;
+}
+
+.calendar-days .other-month {
+  color: #cbb8c0;
+}
+
+.calendar-today {
+  display: block;
+  margin: 9px 0 0 auto;
+  padding: 5px 11px;
+  font-size: 10px;
+}
+
+.calendar-nav:hover,
+.calendar-today:hover {
+  background: #ffe2ee;
+}
+
+@media (max-width: 480px) {
+  .sew-button {
+    width: 74px;
+    height: 74px;
+    min-width: 74px;
+  }
+
+  .button-text {
+    padding: 10px 5px;
+    font-size: 10px;
+  }
+
+  .calendar-section {
+    width: min(100%, 390px);
+    padding: 10px;
+  }
+
+  .calendar-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .calendar-controls {
+    align-self: flex-end;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 
 

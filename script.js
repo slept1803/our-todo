@@ -1,4 +1,3 @@
-
 // ToDoの追加・完了・削除・リマインダー・一言日記
 
 const STORAGE_KEY = 'class-todo-items-v1';
@@ -34,6 +33,111 @@ render();
 renderDiary();
 
 // ------------------------------
+// Today's date and monthly calendar
+// ------------------------------
+
+const todayDate = document.getElementById('today-date');
+const calendarMonth = document.getElementById('calendar-month');
+const calendarDays = document.getElementById('calendar-days');
+const calendarPrev = document.getElementById('calendar-prev');
+const calendarNext = document.getElementById('calendar-next');
+const calendarToday = document.getElementById('calendar-today');
+
+const now = new Date();
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+let displayedMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+let selectedDate = new Date(today);
+
+function formatLongDate(date) {
+  return new Intl.DateTimeFormat('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  }).format(date);
+}
+
+function updateTodayDate() {
+  if (todayDate) todayDate.textContent = formatLongDate(new Date());
+}
+
+function renderCalendar() {
+  if (!calendarDays || !calendarMonth) return;
+
+  calendarMonth.textContent = new Intl.DateTimeFormat('en-US', {
+    month: 'long', year: 'numeric'
+  }).format(displayedMonth);
+  calendarDays.replaceChildren();
+
+  const year = displayedMonth.getFullYear();
+  const month = displayedMonth.getMonth();
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const daysInPreviousMonth = new Date(year, month, 0).getDate();
+
+  // Show six calendar rows so the calendar height stays consistent.
+  for (let cell = 0; cell < 42; cell++) {
+    let dayNumber;
+    let cellDate;
+    let isOtherMonth = false;
+
+    if (cell < firstWeekday) {
+      dayNumber = daysInPreviousMonth - firstWeekday + cell + 1;
+      cellDate = new Date(year, month - 1, dayNumber);
+      isOtherMonth = true;
+    } else if (cell >= firstWeekday + daysInMonth) {
+      dayNumber = cell - firstWeekday - daysInMonth + 1;
+      cellDate = new Date(year, month + 1, dayNumber);
+      isOtherMonth = true;
+    } else {
+      dayNumber = cell - firstWeekday + 1;
+      cellDate = new Date(year, month, dayNumber);
+    }
+
+    const dayButton = document.createElement('button');
+    dayButton.type = 'button';
+    dayButton.textContent = String(dayNumber);
+    dayButton.setAttribute('aria-label', formatLongDate(cellDate));
+
+    if (isOtherMonth) dayButton.classList.add('other-month');
+    if (cellDate.getTime() === today.getTime()) {
+      dayButton.classList.add('today');
+      dayButton.setAttribute('aria-current', 'date');
+    }
+    if (cellDate.getTime() === selectedDate.getTime()) {
+      dayButton.classList.add('selected-day');
+    }
+
+    dayButton.addEventListener('click', () => {
+      selectedDate = new Date(cellDate);
+      displayedMonth = new Date(cellDate.getFullYear(), cellDate.getMonth(), 1);
+      renderCalendar();
+    });
+
+    calendarDays.append(dayButton);
+  }
+}
+
+calendarPrev?.addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() - 1, 1);
+  renderCalendar();
+});
+
+calendarNext?.addEventListener('click', () => {
+  displayedMonth = new Date(displayedMonth.getFullYear(), displayedMonth.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+calendarToday?.addEventListener('click', () => {
+  const current = new Date();
+  today.setTime(new Date(current.getFullYear(), current.getMonth(), current.getDate()).getTime());
+  selectedDate = new Date(today);
+  displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  updateTodayDate();
+  renderCalendar();
+});
+
+updateTodayDate();
+renderCalendar();
+
+// ------------------------------
 // リマインダー設定欄
 // ------------------------------
 
@@ -52,7 +156,7 @@ reminderToggle.addEventListener('click', () => {
 notificationButton.addEventListener('click', async () => {
   if (!('Notification' in window)) {
     notificationStatus.textContent =
-      'このブラウザは通知に対応していません。';
+      'Notifications are not supported by this browser.';
     return;
   }
 
@@ -61,16 +165,16 @@ notificationButton.addEventListener('click', async () => {
 
     if (permission === 'granted') {
       notificationStatus.textContent =
-        '通知が許可されました！';
+        'Notifications are enabled!';
 
       checkReminders();
     } else {
       notificationStatus.textContent =
-        '通知が許可されていません。ブラウザの設定を確認してください。';
+        'Notifications are not enabled. Please check your browser settings.';
     }
   } catch {
     notificationStatus.textContent =
-      '通知の設定に失敗しました。';
+      'Could not change notification settings.';
   }
 });
 
@@ -92,7 +196,7 @@ form.addEventListener('submit', (event) => {
     reminderAt &&
     new Date(reminderAt).getTime() <= Date.now()
   ) {
-    alert('リマインダーには未来の日時を設定してください。');
+    alert('Please choose a future date and time for the reminder.');
     return;
   }
 
@@ -151,7 +255,7 @@ function saveAndRender() {
 function formatReminderDate(dateString) {
   const date = new Date(dateString);
 
-  return new Intl.DateTimeFormat('ja-JP', {
+  return new Intl.DateTimeFormat('en-US', {
     month: 'numeric',
     day: 'numeric',
     hour: '2-digit',
@@ -180,7 +284,7 @@ function render() {
 
     check.setAttribute(
       'aria-label',
-      todo.text + 'を完了にする'
+      'Mark ' + todo.text + ' as complete'
     );
 
     check.addEventListener('change', () => {
@@ -217,11 +321,11 @@ function render() {
 
     deleteButton.type = 'button';
     deleteButton.className = 'delete-button';
-    deleteButton.textContent = '削除';
+    deleteButton.textContent = 'Delete';
 
     deleteButton.setAttribute(
       'aria-label',
-      todo.text + 'を削除'
+      'Delete ' + todo.text
     );
 
     deleteButton.addEventListener('click', () => {
@@ -264,8 +368,8 @@ function checkReminders() {
     if (Number.isNaN(reminderTime)) continue;
 
     if (reminderTime <= now) {
-      new Notification('ToDoリマインダー', {
-        body: '「' + todo.text + '」の時間だよ！'
+      new Notification('ToDo Reminder', {
+        body: 'It is time for: ' + todo.text
       });
 
       todo.notified = true;
@@ -331,7 +435,7 @@ diarySave.addEventListener('click', () => {
   const text = diaryInput.value.trim();
 
   if (!text) {
-    alert('日記を入力してください！');
+    alert('Please write something in your diary.');
     diaryInput.focus();
     return;
   }
@@ -364,7 +468,7 @@ function renderDiary() {
 
     date.className = 'diary-date';
 
-    date.textContent = new Intl.DateTimeFormat('ja-JP', {
+    date.textContent = new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -383,7 +487,7 @@ function renderDiary() {
 
     deleteButton.type = 'button';
     deleteButton.className = 'diary-delete-button';
-    deleteButton.textContent = 'この日記を削除';
+    deleteButton.textContent = 'Delete this entry';
 
     deleteButton.addEventListener('click', () => {
       diaryEntries = diaryEntries.filter(

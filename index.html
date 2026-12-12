@@ -11,152 +11,121 @@
 <body>
   <main class="app">
     <header class="app-header">
-      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
-      <div>
+      <img class="app-icon" src="image/notebook.svg" alt="Note">
+      <div class="header-title">
         <h1>ToDo</h1>
-        <p class="subtitle">毎日のやることをかわいく管理しよう！</p>
+        <p id="today-date" class="today-date" aria-live="polite"></p>
       </div>
     </header>
 
+    <!-- Monthly calendar -->
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+      <div class="calendar-top">
+        <h2 id="calendar-heading">Calendar</h2>
+        <div class="calendar-controls">
+          <button type="button" id="calendar-prev" class="calendar-nav" aria-label="Previous month">‹</button>
+          <span id="calendar-month" class="calendar-month" aria-live="polite"></span>
+          <button type="button" id="calendar-next" class="calendar-nav" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+        <span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="calendar-days" class="calendar-days" aria-label="Dates"></div>
+      <button type="button" id="calendar-today" class="calendar-today">Today</button>
+    </section>
+
     <form id="todo-form" class="todo-form">
-      <label for="todo-input">やること</label>
+      <label for="todo-input">Things to do</label>
 
       <div class="form-row">
         <input
           id="todo-input"
           type="text"
           maxlength="100"
-          placeholder="やることを入力してね"
+          placeholder="Enter what you need to do"
           required
         >
 
         <div class="button-action">
-          <span class="button-label">追加</span>
-          <button
-            type="submit"
-            class="sew-button add-button"
-            aria-label="追加"
-          ></button>
+          <button type="submit" class="sew-button add-button" aria-label="Add">
+            <span class="button-text">Add</span>
+          </button>
         </div>
       </div>
 
       <div class="reminder-area">
         <div class="button-action reminder-action">
-          <span class="button-label">リマインダー設定</span>
           <button
             type="button"
             id="reminder-toggle"
             class="sew-button reminder-toggle"
-            aria-label="リマインダー設定"
+            aria-label="Setting Reminders"
             aria-expanded="false"
             aria-controls="reminder-panel"
-          ></button>
+          ><span class="button-text">Set Reminder</span></button>
         </div>
 
         <div id="reminder-panel" class="reminder-panel" hidden>
-          <label for="reminder-date">通知する日時</label>
-
-          <input
-            id="reminder-date"
-            type="datetime-local"
-          >
-
-          <p class="reminder-note">
-            設定した日時になるとお知らせするよ！
-          </p>
+          <label for="reminder-date">Reminder Date and Time</label>
+          <input id="reminder-date" type="datetime-local">
+          <p class="reminder-note">You'll receive a notification when the date and time arrive.</p>
 
           <div class="button-action">
-            <span class="button-label">通知を許可する</span>
-            <button
-              type="button"
-              id="notification-button"
-              class="sew-button notification-button"
-              aria-label="通知を許可する"
-            ></button>
+            <button type="button" id="notification-button" class="sew-button notification-button" aria-label="Allow Notifications">
+              <span class="button-text">Allow Notifications</span>
+            </button>
           </div>
-
-          <p id="notification-status" class="notification-status">
-            通知の許可が必要です。
-          </p>
+          <p id="notification-status" class="notification-status">Please allow notifications.</p>
         </div>
       </div>
     </form>
 
-    <!-- 一言日記モード -->
     <section class="diary-section" aria-labelledby="diary-heading">
       <div class="section-heading">
-        <h2 id="diary-heading">一言日記</h2>
-        <span class="heading-decoration">✿</span>
+        <h2 id="diary-heading">One-Line Diary</h2>
+        <span class="heading-decoration">✧</span>
       </div>
 
-      <p class="diary-description">
-        今日の出来事や気持ちを一言で残してみよう！
-      </p>
+      <p class="diary-description">Write about today's events and feelings in a diary.</p>
 
       <div class="button-action diary-toggle-action">
-        <span class="button-label">一言日記を書く</span>
-        <button
-          type="button"
-          id="diary-toggle"
-          class="sew-button diary-toggle"
-          aria-label="一言日記を書く"
-          aria-expanded="false"
-          aria-controls="diary-panel"
-        ></button>
+        <button type="button" id="diary-toggle" class="sew-button diary-toggle" aria-label="Write a One-Line Diary" aria-expanded="false" aria-controls="diary-panel">
+          <span class="button-text">Write Diary</span>
+        </button>
       </div>
 
       <div id="diary-panel" class="diary-panel" hidden>
-        <label for="diary-input">今日の日記</label>
-
-        <textarea
-          id="diary-input"
-          maxlength="200"
-          rows="3"
-          placeholder="今日はどんな一日だった？"
-        ></textarea>
+        <label for="diary-input">Today's Diary</label>
+        <textarea id="diary-input" maxlength="200" rows="3" placeholder="How was your day today?"></textarea>
 
         <div class="diary-save-area">
           <div class="button-action">
-            <span class="button-label">日記を保存</span>
-            <button
-              type="button"
-              id="diary-save"
-              class="sew-button diary-save"
-              aria-label="日記を保存"
-            ></button>
+            <button type="button" id="diary-save" class="sew-button diary-save" aria-label="Save Diary">
+              <span class="button-text">Save</span>
+            </button>
           </div>
         </div>
       </div>
 
       <div class="diary-history">
-        <h3>日記の記録</h3>
-
+        <h3>Diary Records</h3>
         <ul id="diary-list" class="diary-list"></ul>
-
-        <p id="diary-empty" class="empty-message">
-          まだ日記はありません。
-        </p>
+        <p id="diary-empty" class="empty-message">There are no diary records yet.</p>
       </div>
     </section>
 
-    <!-- ToDo一覧 -->
     <section class="todo-section" aria-labelledby="todo-heading">
       <div class="section-heading">
-        <h2 id="todo-heading">やること一覧</h2>
-        <span class="heading-decoration">✿</span>
+        <h2 id="todo-heading">ToDo List</h2>
+        <span class="heading-decoration">✧</span>
       </div>
-
       <ul id="todo-list" class="todo-list"></ul>
-
-      <p id="empty-message" class="empty-message">
-        ToDoはありません。新しい予定を追加してね！
-      </p>
+      <p id="empty-message" class="empty-message">No tasks yet. Add your first task!</p>
     </section>
 
-    <footer>
-      データはこのブラウザに保存されます。
-    </footer>
+    <footer>Data is saved in this browser.</footer>
   </main>
 </body>
 </html>
-
